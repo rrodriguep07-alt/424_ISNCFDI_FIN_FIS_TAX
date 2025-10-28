@@ -1,0 +1,158 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="AbrirControlD" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="AssetFolder" Type="InArgument(x:String)" />
+    <x:Property Name="Asset" Type="InArgument(x:String)" />
+    <x:Property Name="URL" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>654,1545</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>AbrirControlD_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Reflection</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>OS.PassGen.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Terminal</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="AbrirControlD" sap:VirtualizedContainerService.HintSize="546,1480" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Chrome: portal.liverpool.com.mx" sap:VirtualizedContainerService.HintSize="484,1369" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" OpenMode="Always" ScopeGuid="4693900f-e390-49fb-98b0-fd1393f8bfab" Version="V2" WindowResize="Maximize">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,1152" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="User" />
+              <Variable x:TypeArguments="ss:SecureString" Name="Pwd" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[Asset]" CacheStrategy="None" DisplayName="Get Credential ControlD" FolderPath="[AssetFolder]" sap:VirtualizedContainerService.HintSize="388,143" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[Pwd]" Username="[User]" />
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'User Name'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="388,218" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="Simulate" ScopeIdentifier="4693900f-e390-49fb-98b0-fd1393f8bfab" Text="[User]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="https://controld.liverpool.com.mx/wa/bmc-ctd-wa-cgi.exe?RequestType=LoginWindow" CvElementArea="271, 184, 180, 23" CvType="InputBox" DesignTimeRectangle="272, 185, 177, 21" DesignTimeScaleFactor="1" ElementType="InputBox" FriendlyName="'INPUT User'" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='User' tableRow='1' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='User' type='text' tag='INPUT' class='' aaname='User Name:' /&gt;" Guid="4726e8fd-f32f-4d49-acf7-474c286abeb9" InformativeScreenshot="fcb18764ce9222fb031319038cb88480.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='CONTROL-D/WebAccess Server - LOGIN' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CvTextArea="197, 189, 65, 12" CvTextArgument="User Name:" CvType="Text" DesignTimeRectangle="198, 189, 64, 14" ElementType="Text" FriendlyName="'User Name'" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='UserLabel' tableRow='1' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='UserLabel' type='' tag='LABEL' class='FieldNameBold' aaname='User Name:' check:innerText='User Name:' /&gt;" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'Password'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="388,218" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="Simulate" IsPassword="True" ScopeIdentifier="4693900f-e390-49fb-98b0-fd1393f8bfab" SecureText="[Pwd]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="https://controld.liverpool.com.mx/wa/bmc-ctd-wa-cgi.exe?RequestType=LoginWindow" CvElementArea="270, 215, 180, 24" CvType="InputBox" DesignTimeRectangle="272, 216, 177, 21" DesignTimeScaleFactor="1" ElementType="InputBoxPassword" FriendlyName="'INPUT Password'" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='Password' tableRow='2' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='Password' type='password' tag='INPUT' class='' aaname='Password:' /&gt;" Guid="f3cb29ba-f2f1-483c-867e-312fe5a685eb" InformativeScreenshot="f5657bdd3cad112d120570c345a5928a.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='CONTROL-D/WebAccess Server - LOGIN' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CvTextArea="197, 220, 57, 12" CvTextArgument="Password:" CvType="Text" DesignTimeRectangle="198, 220, 56, 14" ElementType="Text" FriendlyName="'Password'" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='PasswordLabel' tableRow='2' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='PasswordLabel' type='' tag='LABEL' class='FieldNameBold' aaname='Password:' check:innerText='Password:' /&gt;" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'IMG submitImg'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4693900f-e390-49fb-98b0-fd1393f8bfab" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://controld.liverpool.com.mx/wa/bmc-ctd-wa-cgi.exe?RequestType=LoginWindow" CvElementArea="382, 299, 68, 32" CvTextArea="394, 306, 44, 18" CvType="Icon" DesignTimeRectangle="384, 300, 65, 33" DesignTimeScaleFactor="1" ElementType="Icon" FriendlyName="'IMG submitImg'" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='submitImg' tableRow='7' tag='IMG' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='submitImg' type='' tag='IMG' class='' aaname='Log in' /&gt;" Guid="cbe75596-6ce1-4e63-8c85-fbc6ca4f5bad" ImageBase64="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" InformativeScreenshot="da8e43ece39b945b598e23075551bd7a.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='CONTROL-D/WebAccess Server - LOGIN' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <ui:LogMessage DisplayName="Log Message AbrirControlD" sap:VirtualizedContainerService.HintSize="388,143" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;ControlD Abierto&quot;]" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1382, 736" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="130aada21d75361309860b0faa892859.jpg" Selector="&lt;html app='chrome.exe' title='*' /&gt;" Title="portal.liverpool.com.mx" Url="[URL]" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

@@ -1,0 +1,10 @@
+#Git Ignorame los txt y los Screenshots
+*.bak
+.local/
+.settings/
+Archivos/Exceptions_Screenshots/*.png
+Archivos/Temporal/
+Archivos/LOG/*.csv
+Archivos/LOG/*.xls
+Archivos/LOG/*.log
+Archivos/LOG/*.xlsx

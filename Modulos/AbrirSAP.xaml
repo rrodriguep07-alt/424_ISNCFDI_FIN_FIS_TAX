@@ -1,0 +1,269 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="AbrirSAP" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:opa="clr-namespace:OS.PassGen.Activities;assembly=OS.PassGen.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ucas="clr-namespace:UiPath.Core.Activities.SAP;assembly=UiPath.UiAutomation.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Asset" Type="InArgument(x:String)" />
+    <x:Property Name="in_Sistema" Type="InArgument(x:String)" />
+    <x:Property Name="AssetFolder" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>902,4930</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>AbrirSAP_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Core.Activities.SAP</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPathTeam.GenerateRandomPassword.Activities</x:String>
+      <x:String>UiPath.Core.Activities.Orchestrator</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>OS.PassGen</x:String>
+      <x:String>OS.PassGen.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Terminal</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>UiPathTeam.GenerateRandomPassword.Activities</AssemblyReference>
+      <AssemblyReference>OS.PassGen</AssemblyReference>
+      <AssemblyReference>OS.PassGen.Activities</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Python</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="AbrirSAP" sap:VirtualizedContainerService.HintSize="912,4865" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ucas:Logon Window="{x:Null}" ConnectionName="[in_Sistema]" DelayBetweenRetries="500" DisplayName="SAP Logon AbrirSAP" sap:VirtualizedContainerService.HintSize="850,138" sap2010:WorkflowViewState.IdRef="Logon_1" Retries="5" SAPLogonPath="C:\Program Files (x86)\SAP\FrontEnd\SAPgui\saplogon.exe" />
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Application: SAP AbrirSAP" sap:VirtualizedContainerService.HintSize="850,4576" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" ScopeGuid="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="816,4285" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="User" />
+              <Variable x:TypeArguments="ss:SecureString" Name="Password" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[in_Asset]" CacheStrategy="None" DisplayName="Get Credential AbrirSAP" FolderPath="[AssetFolder]" sap:VirtualizedContainerService.HintSize="754,143" sap2010:WorkflowViewState.IdRef="GetRobotCredential_2" Password="[Password]" Username="[User]" />
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'TextField User name'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="754,218" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="Simulate" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Text="[User]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="165, 203, 90, 20" DesignTimeScaleFactor="1" ElementType="InputBox" FriendlyName="'TextField User name'" FullSelectorArgument="&lt;sap id='usr/txtRSYST-BNAME' /&gt;" FuzzySelectorArgument="&lt;sap id='usr/txtRSYST-BNAME' /&gt;" Guid="6b07e746-e27a-4d3f-a613-0d995c020fe8" InformativeScreenshot="d92dd0fd75ffa3147d3f6cde0ed4daf2.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'PasswordField Password'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="754,218" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="Simulate" IsPassword="True" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" SecureText="[Password]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="165, 225, 90, 20" DesignTimeScaleFactor="1" ElementType="InputBoxPassword" FriendlyName="'PasswordField Password'" FullSelectorArgument="&lt;sap id='usr/pwdRSYST-BCODE' /&gt;" FuzzySelectorArgument="&lt;sap id='usr/pwdRSYST-BCODE' /&gt;" Guid="495c962f-e401-4142-8220-868271298b1e" InformativeScreenshot="c75b291c91c423385b261c830a204e19.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'EN'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="754,218" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="Simulate" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Text="ES" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="165, 269, 20, 20" DesignTimeScaleFactor="1" ElementType="InputBox" FriendlyName="'EN'" FullSelectorArgument="&lt;sap id='usr/txtRSYST-LANGU' /&gt;" FuzzySelectorArgument="&lt;sap id='usr/txtRSYST-LANGU' /&gt;" Guid="ff628168-317f-476f-b162-c83dc3debd2d" InformativeScreenshot="ee6518e45a1b4b7e0c54ca0b00269387.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Button Enter'" sap:VirtualizedContainerService.HintSize="754,157" sap2010:WorkflowViewState.IdRef="NClick_4" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="30, 50, 22, 22" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Button Enter'" FullSelectorArgument="&lt;sap id='tbar[0]/btn[0]' /&gt;" FuzzySelectorArgument="&lt;sap id='tbar[0]/btn[0]' /&gt;" Guid="4fbd9c41-24a3-4f32-ad5f-1838b324c3d3" InformativeScreenshot="a85a1903201289693a57399baad4580a.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NCheckState DisplayName="PWD Check App State 'SAP'" sap:VirtualizedContainerService.HintSize="754,1538" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Timeout="3" Version="V3">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,1321" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:String" Name="NewPwd" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <opa:GeneratePassword ContinueOnError="{x:Null}" SecuredPassword="{x:Null}" Brackets="DISALLOW" CustomSet="REQUIRED" CustomSetCharacters="$.&amp;/()_=&gt;&lt;@" Digits="REQUIRED" DisplayName="Generate Password AbrirSAP" sap:VirtualizedContainerService.HintSize="388,25" sap2010:WorkflowViewState.IdRef="GeneratePassword_1" Length="12" LowerCase="REQUIRED" Minus="DISALLOW" Password="[NewPwd]" Space="DISALLOW" Special="DISALLOW" Underline="DISALLOW" UpperCase="REQUIRED" />
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'PasswordField Clave'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="388,218" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="Simulate" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Text="[NewPwd]" Version="V3">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable DesignTimeRectangle="220, 32, 286, 20" DesignTimeScaleFactor="1" ElementType="InputBoxPassword" FriendlyName="'PasswordField Clave'" FullSelectorArgument="&lt;sap id='usr/pwdRSYST-NCODE' /&gt;" FuzzySelectorArgument="&lt;sap id='usr/pwdRSYST-NCODE' /&gt;" Guid="47e5820c-3a1c-4916-9424-b01331e46f88" InformativeScreenshot="552a387df3c388a8042b01883fa373bd.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP' idx='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                    </uix:NTypeInto.Target>
+                  </uix:NTypeInto>
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'PasswordField Repetir'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="388,218" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="Simulate" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Text="[NewPwd]" Version="V3">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable DesignTimeRectangle="220, 54, 286, 20" DesignTimeScaleFactor="1" ElementType="InputBoxPassword" FriendlyName="'PasswordField Repetir'" FullSelectorArgument="&lt;sap id='usr/pwdRSYST-NCOD2' /&gt;" FuzzySelectorArgument="&lt;sap id='usr/pwdRSYST-NCOD2' /&gt;" Guid="e153c68a-29d6-4fa0-968e-645bed86b1c0" InformativeScreenshot="cc637ea14f1612c9a34b4d52f71dca6d.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP' idx='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                    </uix:NTypeInto.Target>
+                  </uix:NTypeInto>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Button Tomar (Intro)'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_3" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable DesignTimeRectangle="474, 135, 20, 20" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Button Tomar (Intro)'" FullSelectorArgument="&lt;sap id='tbar[0]/btn[0]' /&gt;" FuzzySelectorArgument="&lt;sap id='tbar[0]/btn[0]' /&gt;" Guid="e9e7dcb9-2ef1-4a40-939b-90dceff23ed9" InformativeScreenshot="e7dc96809c853182743ea51caf70c347.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP' idx='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <ui:SetCredential SecurePassword="{x:Null}" TimeoutMS="{x:Null}" ContinueOnError="False" CredentialName="[in_Asset]" DisplayName="Set Credential AbrirSAP" FolderPath="[AssetFolder]" sap:VirtualizedContainerService.HintSize="388,245" sap2010:WorkflowViewState.IdRef="SetCredential_1" Password="[NewPwd]" UserName="[User]" />
+                  <ui:LogMessage DisplayName="Log Message AbrirSAP" sap:VirtualizedContainerService.HintSize="388,143" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Cambio de Contraseña Correcto&quot;]" />
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="0, 0, 523, 162" DesignTimeScaleFactor="1" FriendlyName="'SAP'" Guid="5a3b4bc0-c638-4da8-ae58-3cbb41dcfedc" InformativeScreenshot="0513b21c04a9d65debf445fc567a0c5e.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP' idx='*' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V2" Visibility="Visible" />
+              </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NCheckState>
+            <uix:NCheckState DisplayName="Sesiones Múltiples Check App State 'Información'" sap:VirtualizedContainerService.HintSize="754,686" sap2010:WorkflowViewState.IdRef="NCheckState_7" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Timeout="3" Version="V3">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,469" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Click 'Continuar con'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_15" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Timeout="3" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable DesignTimeRectangle="3, 208, 566, 20" DesignTimeScaleFactor="1" FriendlyName="'Continuar con'" FullSelectorArgument="&lt;sap id='usr/radMULTI_LOGON_OPT1' /&gt;" FuzzySelectorArgument="&lt;sap id='usr/radMULTI_LOGON_OPT1' check:text='Continuar con esta entrada al sistema y finalizar entradas existentes (todas).' /&gt;" Guid="d4f3214f-77f6-4f5c-910a-1f0472c99e8c" InformativeScreenshot="ee6c799f36a7deeee27d97bbe8ce1ed1.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Info de licencia en entrada al sistema múltiple' idx='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Button Confirmar'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_14" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable DesignTimeRectangle="537, 333, 20, 20" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Button Confirmar'" FullSelectorArgument="&lt;sap id='tbar[0]/btn[0]' /&gt;" FuzzySelectorArgument="&lt;sap id='tbar[0]/btn[0]' /&gt;" Guid="11e3f4f8-3cad-428a-9b06-28c1f55f517f" InformativeScreenshot="7ab3eb493b19ff3834baae7d98fa57ea.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Info de licencia en entrada al sistema múltiple' idx='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="0, 0, 586, 360" DesignTimeScaleFactor="1" FriendlyName="'Info de'" FuzzyAccuracy="0.65" FuzzySelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Info de licencia en entrada al sistema múltiple' idx='*' /&gt;" Guid="e91fb62f-624f-487f-a71b-25d2bea56ff4" InformativeScreenshot="29cfd7eb9898e179bf6aee61799c81ee.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Info de licencia en entrada al sistema múltiple' idx='*' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V2" Visibility="Visible" />
+              </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NCheckState>
+            <uix:NCheckState DisplayName="Check App State 'Copyright'" sap:VirtualizedContainerService.HintSize="754,529" sap2010:WorkflowViewState.IdRef="NCheckState_9" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Timeout="2" Version="V3">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,272" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Button Continuar (Intro)'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_16" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="636d03ea-701a-49d3-a0eb-f49ba9fe49bd" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable DesignTimeRectangle="307, 443, 20, 20" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Button Continuar (Intro)'" FullSelectorArgument="&lt;sap id='tbar[0]/btn[0]' /&gt;" FuzzySelectorArgument="&lt;sap id='tbar[0]/btn[0]' /&gt;" Guid="0bb8c09a-ddb1-465b-bef7-bd4e80fa876b" InformativeScreenshot="fa77ea590a8e376a9d762a70de8b2636.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Copyright' idx='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="0, 0, 334, 470" DesignTimeScaleFactor="1" FriendlyName="'Copyright'" FuzzyAccuracy="0.71" FuzzySelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Copyright' idx='*' /&gt;" Guid="bf19525c-e8e7-404d-97bf-c641e4153828" InformativeScreenshot="9395689cc7467283257482cda7a2a050.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Copyright' idx='*' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V2" Visibility="Visible" />
+              </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NCheckState>
+            <ui:LogMessage DisplayName="Log Message AbrirSAP" sap:VirtualizedContainerService.HintSize="754,143" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Sesión SAP Activa&quot;]" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1382, 736" FilePath="C:\Program Files (x86)\SAP\FrontEnd\SAPgui\saplogon.exe" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE8SURBVFhHYxgFo2AUjIJBAxxrVls61ay5T2dcC7Ue7AAnoMB/emHHmjWz7KtXMkGtp68DgJbPsCtfzQi1GgLo5QCg5dMcy1cgLH//5UcECG89fa+5dsnR/5Ti0nkH/ztWrcJuefWaKXYVq1B9/v7Lz//Uwk/ffP6f3LX2v335cmyWT7KqQPI5DGAziBwMsjy+ddl/m6IFQMtWo1s+wbZ4CablIIDNMFLxk9ef/se1LMVuec2aPrMStGBHBtgMJAWDLI8FWV6M1fIeqDW4AdCQxSB89f7LfWsPXfm/9uBlknBsCzDYsVlevboLagVxwKZovotd6ZL/diWLScL25cuwWL6mA2os8QBoCFXKAWCwt0GNJA1QqSBqhhpHOqDUAUCfN0KNIg8AHaAJNGg+mTgXaswoGAWjYBSQCBgYAMLf0dVJBbU9AAAAAElFTkSuQmCC" InformativeScreenshot="519c04401875cc079ac6cc7e2ab375aa.png" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;" Title="SAP" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
